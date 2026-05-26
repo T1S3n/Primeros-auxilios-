@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primeros Auxilios en el Deporte - 4&ordm; ESO</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:#0f1923;color:#e2e8f0;min-height:100vh;}
+#app{max-width:700px;margin:0 auto;}
+.screen{display:none;padding:1.75rem 1.5rem;}
+.screen.active{display:block;}
+.top-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
+.nav-steps{display:flex;gap:6px;}
+.nav-step{width:28px;height:5px;border-radius:3px;background:#1e2d3d;transition:background .3s;}
+.nav-step.done{background:#00b4d8;}
+.nav-step.active{background:#f72585;}
+.hero{background:linear-gradient(160deg,#0f1923 0%,#1a2a3a 100%);border-radius:20px;padding:2.5rem 1.75rem;text-align:center;border:1px solid #1e2d3d;margin-bottom:1.25rem;}
+.hero-icon{font-size:3.5rem;line-height:1;margin-bottom:1rem;}
+.hero-kicker{font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#f72585;margin-bottom:.6rem;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:#fff;line-height:1.05;margin-bottom:.75rem;}
+.hero-title em{color:#00b4d8;font-style:normal;}
+.hero-sub{font-size:.9rem;color:#64748b;line-height:1.65;margin-bottom:1.75rem;}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#1e2d3d;border:1px solid #253547;border-radius:20px;padding:5px 12px;font-size:.78rem;color:#94a3b8;margin:3px;}
+.btn{border:none;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;transition:transform .15s,opacity .15s;border-radius:50px;display:inline-block;}
+.btn:hover{opacity:.88;transform:scale(1.02);}
+.btn-red{background:#f72585;color:#fff;padding:13px 32px;font-size:1rem;}
+.btn-blue{background:#00b4d8;color:#0f1923;padding:11px 26px;font-size:.9rem;}
+.btn-ghost{background:transparent;color:#64748b;border:1.5px solid #253547;padding:11px 22px;font-size:.88rem;}
+.btn-ghost:hover{border-color:#f72585;color:#f72585;}
+.btn-sm{padding:9px 20px;font-size:.85rem;}
+.s-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#f72585;margin-bottom:.4rem;}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;margin-bottom:.3rem;line-height:1.1;}
+.s-sub{font-size:.85rem;color:#64748b;margin-bottom:1.4rem;}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem;}
+.obj-card{background:#131f2e;border:1px solid #1e2d3d;border-radius:14px;padding:1rem;display:flex;align-items:flex-start;gap:10px;}
+.obj-num{width:28px;height:28px;background:#f72585;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:900;color:#fff;flex-shrink:0;}
+.obj-text{font-size:.83rem;color:#94a3b8;line-height:1.55;}
+.tab-bar{display:flex;gap:4px;background:#0a1118;border-radius:10px;padding:4px;margin-bottom:1.5rem;overflow-x:auto;}
+.tab-btn{flex:1;background:transparent;border:none;color:#475569;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:700;padding:8px 10px;border-radius:7px;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap;}
+.tab-btn.active{background:#f72585;color:#fff;}
+.tab-pane{display:none;}
+.tab-pane.active{display:block;}
+.info-card{background:#131f2e;border:1px solid #1e2d3d;border-radius:14px;padding:1.25rem;margin-bottom:.9rem;}
+.info-card.blue{border-color:#00b4d8;}
+.info-card.green{border-color:#06d6a0;}
+.info-card.amber{border-color:#ffd166;}
+.info-card-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#fff;margin-bottom:.5rem;}
+.info-card p{font-size:.87rem;color:#94a3b8;line-height:1.7;}
+.step-list{list-style:none;padding:0;counter-reset:st;}
+.step-list li{counter-increment:st;position:relative;padding-left:2.25rem;margin-bottom:.7rem;font-size:.87rem;color:#94a3b8;line-height:1.6;}
+.step-list li::before{content:counter(st);position:absolute;left:0;top:1px;width:22px;height:22px;background:#f72585;border-radius:6px;font-size:.7rem;font-weight:700;color:#fff;line-height:22px;text-align:center;}
+.step-list li strong{color:#e2e8f0;}
+.tip{background:rgba(0,180,216,.08);border:1px solid rgba(0,180,216,.2);border-radius:10px;padding:.75rem 1rem;font-size:.83rem;color:#7dd3fc;margin-top:.75rem;line-height:1.6;}
+.warn{background:rgba(247,37,133,.08);border:1px solid rgba(247,37,133,.2);border-radius:10px;padding:.75rem 1rem;font-size:.83rem;color:#f9a8d4;margin-top:.75rem;line-height:1.6;}
+.act-card{background:#131f2e;border:1px solid #1e2d3d;border-radius:16px;margin-bottom:1rem;overflow:hidden;transition:border-color .2s;}
+.act-card.open{border-color:#00b4d8;}
+.act-header{display:flex;align-items:center;gap:12px;padding:1.1rem 1.25rem;cursor:pointer;user-select:none;}
+.act-icon{width:44px;height:44px;border-radius:12px;background:rgba(247,37,133,.12);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.act-label{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:#fff;letter-spacing:.5px;}
+.act-meta{font-size:.78rem;color:#475569;}
+.act-chevron{margin-left:auto;font-size:.9rem;color:#475569;transition:transform .2s;}
+.act-card.open .act-chevron{transform:rotate(180deg);}
+.act-body{display:none;padding:0 1.25rem 1.25rem;border-top:1px solid #1e2d3d;}
+.act-card.open .act-body{display:block;}
+.scenario{background:#0a1118;border-radius:10px;padding:.9rem 1rem;font-size:.86rem;color:#94a3b8;line-height:1.65;margin:.9rem 0 .75rem;}
+.scenario strong{color:#e2e8f0;}
+.mc-list{list-style:none;padding:0;}
+.mc-opt{background:#0a1118;border:1.5px solid #1e2d3d;border-radius:10px;padding:.75rem 1rem;margin-bottom:.5rem;cursor:pointer;font-size:.88rem;color:#94a3b8;transition:border-color .2s,background .2s;display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:'Nunito',sans-serif;}
+.mc-opt .ol{width:22px;height:22px;border-radius:6px;background:#1e2d3d;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#475569;flex-shrink:0;}
+.mc-opt:hover:not(.locked){border-color:#f72585;}
+.mc-opt.correct{border-color:#06d6a0;background:rgba(6,214,160,.07);color:#06d6a0;}
+.mc-opt.correct .ol{background:rgba(6,214,160,.15);color:#06d6a0;}
+.mc-opt.wrong{border-color:#f72585;background:rgba(247,37,133,.07);color:#f48fb1;}
+.mc-opt.wrong .ol{background:rgba(247,37,133,.15);color:#f72585;}
+.mc-opt.locked{cursor:default;}
+.fb{border-radius:9px;padding:.7rem 1rem;font-size:.85rem;font-weight:600;margin-top:.5rem;display:none;}
+.fb.show{display:block;}
+.fb.ok{background:rgba(6,214,160,.1);color:#06d6a0;border:1px solid rgba(6,214,160,.25);}
+.fb.ko{background:rgba(247,37,133,.08);color:#f48fb1;border:1px solid rgba(247,37,133,.2);}
+.quiz-prog-wrap{height:4px;background:#1e2d3d;border-radius:4px;margin-bottom:1.25rem;overflow:hidden;}
+.quiz-prog-bar{height:100%;background:#f72585;border-radius:4px;transition:width .5s;}
+.quiz-card{background:#131f2e;border:1px solid #1e2d3d;border-radius:16px;padding:1.5rem;margin-bottom:1rem;}
+.q-badge{font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#f72585;margin-bottom:.6rem;display:flex;justify-content:space-between;align-items:center;}
+.q-badge-status{font-size:.7rem;padding:3px 10px;border-radius:20px;font-weight:700;}
+.q-badge-status.ok{background:rgba(6,214,160,.15);color:#06d6a0;}
+.q-badge-status.ko{background:rgba(247,37,133,.15);color:#f72585;}
+.q-text{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:#fff;margin-bottom:1.25rem;line-height:1.25;}
+.q-opts{list-style:none;padding:0;}
+.q-opt{display:flex;align-items:center;gap:10px;background:#0a1118;border:1.5px solid #1e2d3d;border-radius:10px;padding:.85rem 1rem;margin-bottom:.55rem;cursor:pointer;font-size:.9rem;color:#94a3b8;transition:border-color .2s;width:100%;text-align:left;font-family:'Nunito',sans-serif;}
+.q-opt:hover:not(.locked){border-color:#00b4d8;}
+.q-opt .ql{width:24px;height:24px;border-radius:6px;background:#1e2d3d;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#475569;flex-shrink:0;}
+.q-opt.correct{border-color:#06d6a0;background:rgba(6,214,160,.07);color:#06d6a0;}
+.q-opt.correct .ql{background:rgba(6,214,160,.15);color:#06d6a0;}
+.q-opt.wrong{border-color:#f72585;background:rgba(247,37,133,.07);color:#f48fb1;}
+.q-opt.wrong .ql{background:rgba(247,37,133,.15);color:#f72585;}
+.q-opt.locked{cursor:default;}
+.q-fb{border-radius:10px;padding:.85rem 1.1rem;font-size:.87rem;font-weight:600;margin-top:.6rem;display:none;line-height:1.55;}
+.q-fb.show{display:block;}
+.q-fb.ok{background:rgba(6,214,160,.1);color:#06d6a0;border:1px solid rgba(6,214,160,.25);}
+.q-fb.ko{background:rgba(247,37,133,.08);color:#f48fb1;border:1px solid rgba(247,37,133,.2);}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;}
+.q-attempts{font-size:.8rem;color:#475569;font-style:italic;}
+.caso-card{background:#131f2e;border:1px solid #f72585;border-radius:16px;padding:1.5rem;margin-bottom:1rem;}
+.caso-badge{background:#f72585;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:1rem;}
+.caso-body{font-size:.9rem;color:#94a3b8;line-height:1.75;}
+textarea{width:100%;background:#0a1118;border:1.5px solid #1e2d3d;border-radius:12px;color:#e2e8f0;font-family:'Nunito',sans-serif;font-size:.9rem;padding:.9rem 1rem;resize:vertical;line-height:1.6;margin-top:.5rem;}
+textarea:focus{outline:none;border-color:#f72585;}
+.nav-row{display:flex;gap:.75rem;margin-top:1.5rem;flex-wrap:wrap;}
+.nombre-card{background:#131f2e;border:1px solid #1e2d3d;border-radius:16px;padding:1.75rem;margin-bottom:1rem;}
+.nombre-input{width:100%;background:#0a1118;border:1.5px solid #1e2d3d;border-radius:12px;color:#e2e8f0;font-family:'Nunito',sans-serif;font-size:1.1rem;font-weight:700;padding:1rem 1.25rem;margin-top:.75rem;text-align:center;letter-spacing:.5px;}
+.nombre-input:focus{outline:none;border-color:#f72585;}
+.nombre-input::placeholder{color:#334155;font-weight:400;}
+.cert-wrap{background:#131f2e;border:2px solid #f72585;border-radius:20px;padding:1.75rem;margin-bottom:1rem;position:relative;overflow:hidden;}
+.cert-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#f72585,#00b4d8,#f72585);}
+.cert-header{text-align:center;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid #1e2d3d;}
+.cert-logo{font-size:2.5rem;margin-bottom:.5rem;}
+.cert-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:#fff;letter-spacing:1px;}
+.cert-subtitle{font-size:.78rem;color:#475569;margin-top:.25rem;}
+.cert-nombre{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#f72585;margin:.75rem 0 .25rem;line-height:1.1;}
+.cert-curso{font-size:.82rem;color:#64748b;}
+.cert-score-row{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin:1.25rem 0;padding:1.25rem;background:#0a1118;border-radius:14px;}
+.cert-ring{width:100px;height:100px;border-radius:50%;border:4px solid #f72585;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;}
+.cert-nota{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:#fff;line-height:1;}
+.cert-nota-lbl{font-size:.62rem;color:#475569;letter-spacing:1px;}
+.cert-score-detail{text-align:left;}
+.cert-score-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#fff;margin-bottom:.35rem;}
+.cert-score-sub{font-size:.8rem;color:#64748b;line-height:1.6;}
+.pct-bar-wrap{height:6px;background:#1e2d3d;border-radius:3px;margin-top:.5rem;overflow:hidden;width:200px;}
+.pct-bar{height:100%;border-radius:3px;transition:width 1s ease;}
+.cert-meta-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.25rem;}
+.cert-meta-item{background:#0a1118;border-radius:10px;padding:.6rem .9rem;}
+.cert-meta-label{font-size:.68rem;color:#475569;text-transform:uppercase;letter-spacing:1px;margin-bottom:.2rem;}
+.cert-meta-value{font-size:.85rem;color:#e2e8f0;font-weight:700;}
+.q-desglose{margin-bottom:1.25rem;}
+.q-desglose-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:#00b4d8;margin-bottom:.75rem;letter-spacing:.5px;}
+.q-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:.5rem;background:#0a1118;border-radius:10px;padding:.6rem .85rem;}
+.q-row-num{font-size:.72rem;font-weight:700;color:#475569;width:20px;flex-shrink:0;padding-top:2px;}
+.q-row-text{font-size:.8rem;color:#94a3b8;flex:1;line-height:1.5;}
+.q-row-badge{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap;flex-shrink:0;}
+.q-row-badge.ac{background:rgba(6,214,160,.15);color:#06d6a0;}
+.q-row-badge.fa{background:rgba(247,37,133,.15);color:#f72585;}
+.cert-caso-section{border-top:1px solid #1e2d3d;padding-top:1.25rem;margin-top:.25rem;}
+.cert-caso-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:#00b4d8;margin-bottom:.75rem;letter-spacing:.5px;}
+.cert-caso-q{font-size:.8rem;color:#475569;margin-bottom:.25rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.cert-caso-r{font-size:.87rem;color:#94a3b8;line-height:1.6;margin-bottom:.9rem;background:#0a1118;border-radius:8px;padding:.6rem .85rem;}
+.cert-footer{text-align:center;margin-top:1.25rem;padding-top:1rem;border-top:1px solid #1e2d3d;}
+.cert-code{font-family:monospace;font-size:.75rem;color:#334155;letter-spacing:1px;}
+.instruccion-foto{background:rgba(0,180,216,.08);border:1px solid rgba(0,180,216,.25);border-radius:12px;padding:1rem 1.25rem;font-size:.85rem;color:#7dd3fc;line-height:1.65;margin-bottom:1rem;}
+.instruccion-foto strong{color:#00b4d8;}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- PORTADA -->
+<div id="s0" class="screen active">
+  <div class="hero">
+    <div class="hero-icon">&#127939;</div>
+    <div class="hero-kicker">4&ordm; ESO &middot; Educaci&oacute;n F&iacute;sica &middot; Valencia</div>
+    <h1 class="hero-title">Primeros Auxilios<br><em>en el Deporte</em></h1>
+    <p class="hero-sub">Aprende a actuar ante las lesiones m&aacute;s comunes en el deporte.<br>Una respuesta r&aacute;pida y correcta puede marcar la diferencia.</p>
+    <div style="margin-bottom:1.5rem;">
+      <span class="chip">&#129466; Esguinces</span>
+      <span class="chip">&#129656; Hemorragias</span>
+      <span class="chip">&#10084;&#65039; RCP</span>
+      <span class="chip">&#128222; PAS</span>
+      <span class="chip">&#129336; Heimlich</span>
+    </div>
+    <button class="btn btn-red" onclick="goTo('s1')">Empezar &rarr;</button>
+  </div>
+</div>
+
+<!-- OBJETIVOS -->
+<div id="s1" class="screen">
+  <div class="top-nav"><div class="nav-steps" id="ns1"></div><button class="btn btn-ghost btn-sm" onclick="goTo('s0')">&larr; Inicio</button></div>
+  <div class="s-eyebrow">Unidad did&aacute;ctica</div>
+  <div class="s-title">Objetivos</div>
+  <div class="s-sub">Al terminar esta unidad ser&aacute;s capaz de&hellip;</div>
+  <div class="obj-grid">
+    <div class="obj-card"><div class="obj-num">1</div><div class="obj-text">Aplicar el protocolo <strong>PAS</strong> ante cualquier emergencia deportiva.</div></div>
+    <div class="obj-card"><div class="obj-num">2</div><div class="obj-text">Controlar una <strong>hemorragia</strong> externa con compresi&oacute;n directa.</div></div>
+    <div class="obj-card"><div class="obj-num">3</div><div class="obj-text">Tratar <strong>esguinces y torceduras</strong> con el m&eacute;todo RICE.</div></div>
+    <div class="obj-card"><div class="obj-num">4</div><div class="obj-text">Realizar <strong>RCP b&aacute;sica</strong> con ciclos de 30:2 al ritmo adecuado.</div></div>
+    <div class="obj-card"><div class="obj-num">5</div><div class="obj-text">Ejecutar la <strong>maniobra de Heimlich</strong> ante obstrucci&oacute;n de v&iacute;a a&eacute;rea.</div></div>
+    <div class="obj-card"><div class="obj-num">6</div><div class="obj-text">Resolver un <strong>caso cl&iacute;nico real</strong> aplicando lo aprendido.</div></div>
+  </div>
+  <div class="tip">&#128161; Contenidos vinculados al curr&iacute;culo de Educaci&oacute;n F&iacute;sica de la Comunitat Valenciana para 4&ordm; ESO.</div>
+  <div class="nav-row"><button class="btn btn-red" onclick="goTo('s2')">Siguiente: Contenidos &rarr;</button></div>
+</div>
+
+<!-- CONTENIDOS -->
+<div id="s2" class="screen">
+  <div class="top-nav"><div class="nav-steps" id="ns2"></div><button class="btn btn-ghost btn-sm" onclick="goTo('s1')">&larr; Atr&aacute;s</button></div>
+  <div class="s-eyebrow">Contenidos te&oacute;ricos</div>
+  <div class="s-title">&iquest;Qu&eacute; debes saber?</div>
+  <div class="s-sub">Estudia cada tema antes de pasar a las actividades</div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="openTab(0)">PAS</button>
+    <button class="tab-btn" onclick="openTab(1)">Hemorragias</button>
+    <button class="tab-btn" onclick="openTab(2)">Esguinces</button>
+    <button class="tab-btn" onclick="openTab(3)">RCP</button>
+    <button class="tab-btn" onclick="openTab(4)">Heimlich</button>
+  </div>
+  <div id="tp0" class="tab-pane active">
+    <div class="info-card"><div class="info-card-title">&#128737; Protocolo PAS</div><p>Es el primer protocolo ante cualquier emergencia. Nunca saltes ning&uacute;n paso.</p></div>
+    <div class="info-card blue"><div class="info-card-title">1 &mdash; Proteger</div><p>Asegura la zona antes de acercarte. Para el juego, aleja a los dem&aacute;s, retira objetos peligrosos. <strong>Tu seguridad es prioritaria.</strong></p></div>
+    <div class="info-card blue"><div class="info-card-title">2 &mdash; Avisar</div><p>Llama al <strong>112</strong> o pide a alguien concreto que lo haga. Da ubicaci&oacute;n exacta, n&uacute;mero de v&iacute;ctimas y estado. No cuelgues hasta que te lo indiquen.</p></div>
+    <div class="info-card blue"><div class="info-card-title">3 &mdash; Socorrer</div><p>Aplica los primeros auxilios que conoces. No muevas a la v&iacute;ctima salvo peligro inmediato.</p></div>
+    <div class="warn">&#9888;&#65039; El error m&aacute;s com&uacute;n: actuar antes de avisar. Siempre llama al 112 si hay duda.</div>
+  </div>
+  <div id="tp1" class="tab-pane">
+    <div class="info-card"><div class="info-card-title">&#129656; Hemorragias externas</div><p>Las hemorragias son frecuentes en ca&iacute;das y golpes. Actuar bien evita p&eacute;rdidas de sangre importantes.</p></div>
+    <ol class="step-list">
+      <li><strong>Prot&eacute;gete:</strong> usa guantes si los hay.</li>
+      <li><strong>Compresi&oacute;n directa:</strong> presiona con gasa limpia al menos 10 minutos sin levantar.</li>
+      <li><strong>Eleva el miembro</strong> por encima del coraz&oacute;n.</li>
+      <li><strong>No retires la gasa</strong> aunque se empape; a&ntilde;ade m&aacute;s encima.</li>
+      <li>Si no cede en 10 min, <strong>llama al 112</strong>.</li>
+    </ol>
+    <div class="tip">&#128161; El torniquete solo se usa en emergencias extremas (amputaci&oacute;n, sangrado arterial masivo).</div>
+    <div class="info-card amber" style="margin-top:.9rem;"><div class="info-card-title">&#9888;&#65039; Se&ntilde;ales de alerta</div><p>Sangre roja brillante a borbotones, palidez, mareo o p&eacute;rdida de conciencia &rarr; llama al 112 ya.</p></div>
+  </div>
+  <div id="tp2" class="tab-pane">
+    <div class="info-card"><div class="info-card-title">&#129466; Esguinces y torceduras</div><p>Las lesiones m&aacute;s frecuentes en EF. El tobillo y la rodilla son las m&aacute;s afectadas. Usa el m&eacute;todo RICE.</p></div>
+    <div class="info-card green"><div class="info-card-title">M&eacute;todo RICE</div>
+      <ol class="step-list">
+        <li><strong>R &mdash; Reposo:</strong> para la actividad inmediatamente.</li>
+        <li><strong>I &mdash; Hielo (Ice):</strong> fr&iacute;o envuelto en un pa&ntilde;o, 15&ndash;20 min cada 2 horas las primeras 48h.</li>
+        <li><strong>C &mdash; Compresi&oacute;n:</strong> venda compresiva para reducir el edema.</li>
+        <li><strong>E &mdash; Elevaci&oacute;n:</strong> eleva el miembro por encima del coraz&oacute;n.</li>
+      </ol>
+    </div>
+    <div class="warn">&#9888;&#65039; Si hay deformidad visible o incapacidad total de apoyar, puede ser fractura. Inmoviliza y llama al 112.</div>
+  </div>
+  <div id="tp3" class="tab-pane">
+    <div class="info-card"><div class="info-card-title">&#10084;&#65039; RCP &mdash; Reanimaci&oacute;n Cardiopulmonar</div><p>Cada minuto sin RCP reduce la supervivencia un 10%. Tu actuaci&oacute;n es vital.</p></div>
+    <ol class="step-list">
+      <li>Comprueba que <strong>no responde</strong>: ll&aacute;mala y sac&uacute;dela por los hombros.</li>
+      <li>Pide que <strong>llamen al 112</strong> y busquen un DEA.</li>
+      <li>Col&oacute;cala <strong>boca arriba</strong> en superficie firme.</li>
+      <li>Manos entrelazadas en el <strong>centro del estern&oacute;n</strong>. Brazos rectos.</li>
+      <li><strong>30 compresiones</strong> de 5&ndash;6 cm a <strong>100&ndash;120 por minuto</strong>.</li>
+      <li>Abre la v&iacute;a a&eacute;rea y da <strong>2 ventilaciones</strong> de 1 segundo.</li>
+      <li>Repite ciclos <strong>30:2</strong> hasta que llegue ayuda.</li>
+    </ol>
+    <div class="tip">&#127925; Ritmo: como <em>Stayin&rsquo; Alive</em> de los Bee Gees (100&ndash;120 ppm).</div>
+  </div>
+  <div id="tp4" class="tab-pane">
+    <div class="info-card"><div class="info-card-title">&#129336; Maniobra de Heimlich</div><p>Act&uacute;a si la persona no puede toser, hablar ni respirar.</p></div>
+    <ol class="step-list">
+      <li>Pregunta si se est&aacute; atragantando. Si no puede responder, act&uacute;a.</li>
+      <li>Da <strong>5 golpes secos en la espalda</strong> con el tal&oacute;n de la mano.</li>
+      <li>Si no mejora, col&oacute;cate detr&aacute;s y ro d&eacute;ale la cintura.</li>
+      <li>Pu&ntilde;o entre ombligo y estern&oacute;n, c&uacute;brelo con la otra mano.</li>
+      <li>Compresiones <strong>hacia adentro y arriba</strong> bruscamente.</li>
+      <li>Alterna 5 golpes y 5 compresiones hasta que salga.</li>
+      <li>Si pierde el conocimiento: <strong>inicia RCP y llama al 112</strong>.</li>
+    </ol>
+    <div class="warn">&#9888;&#65039; Nunca Heimlich a beb&eacute;s menores de 1 a&ntilde;o ni a embarazadas.</div>
+  </div>
+  <div class="nav-row"><button class="btn btn-red" onclick="goTo('s3')">Siguiente: Actividades &rarr;</button></div>
+</div>
+
+<!-- ACTIVIDADES -->
+<div id="s3" class="screen">
+  <div class="top-nav"><div class="nav-steps" id="ns3"></div><button class="btn btn-ghost btn-sm" onclick="goTo('s2')">&larr; Atr&aacute;s</button></div>
+  <div class="s-eyebrow">Practica</div>
+  <div class="s-title">Actividades</div>
+  <div class="s-sub">Toca cada tarjeta para expandirla y responde</div>
+  <div class="act-card" id="ac1">
+    <div class="act-header" onclick="toggleAct('ac1')"><div class="act-icon">&#128222;</div><div><div class="act-label">Actividad 1 &mdash; Protocolo PAS</div><div class="act-meta">Elecci&oacute;n m&uacute;ltiple</div></div><div class="act-chevron">&#9660;</div></div>
+    <div class="act-body">
+      <div class="scenario">Est&aacute;s en el campo de f&uacute;tbol. Un compa&ntilde;ero recibe un golpe en la cabeza y queda inconsciente. <strong>&iquest;Cu&aacute;l es tu primera acci&oacute;n?</strong></div>
+      <ul class="mc-list">
+        <li class="mc-opt" onclick="checkMC('a1',this,false)"><span class="ol">A</span>Correr hacia &eacute;l y revisarle la cabeza.</li>
+        <li class="mc-opt" onclick="checkMC('a1',this,true)"><span class="ol">B</span>Parar el juego, asegurar la zona y pedir que alguien llame al 112.</li>
+        <li class="mc-opt" onclick="checkMC('a1',this,false)"><span class="ol">C</span>Llevarlo en brazos al vestuario.</li>
+        <li class="mc-opt" onclick="checkMC('a1',this,false)"><span class="ol">D</span>Esperar a que el &aacute;rbitro decida.</li>
+      </ul>
+      <div class="fb" id="fb-a1"></div>
+    </div>
+  </div>
+  <div class="act-card" id="ac2">
+    <div class="act-header" onclick="toggleAct('ac2')"><div class="act-icon">&#129656;</div><div><div class="act-label">Actividad 2 &mdash; Hemorragia</div><div class="act-meta">Verdadero o Falso</div></div><div class="act-chevron">&#9660;</div></div>
+    <div class="act-body">
+      <div class="scenario">Tu compa&ntilde;ero tiene una herida abierta en la rodilla que sangra bastante tras una ca&iacute;da en atletismo.</div>
+      <div>
+        <p style="font-size:.87rem;color:#94a3b8;margin:.9rem 0 .5rem;">&ldquo;Debo levantar la gasa peri&oacute;dicamente para ver si el sangrado ha parado.&rdquo;</p>
+        <div style="display:flex;gap:8px;">
+          <button class="mc-opt" style="flex:1;justify-content:center;" onclick="checkTF2('tf1',this,false)"><span class="ol">V</span>Verdadero</button>
+          <button class="mc-opt" style="flex:1;justify-content:center;" onclick="checkTF2('tf1',this,true)"><span class="ol">F</span>Falso</button>
+        </div>
+        <div class="fb" id="fb-tf1"></div>
+      </div>
+      <div style="margin-top:.9rem;">
+        <p style="font-size:.87rem;color:#94a3b8;margin-bottom:.5rem;">&ldquo;Elevar la pierna lesionada ayuda a reducir el sangrado.&rdquo;</p>
+        <div style="display:flex;gap:8px;">
+          <button class="mc-opt" style="flex:1;justify-content:center;" onclick="checkTF2('tf2',this,true)"><span class="ol">V</span>Verdadero</button>
+          <button class="mc-opt" style="flex:1;justify-content:center;" onclick="checkTF2('tf2',this,false)"><span class="ol">F</span>Falso</button>
+        </div>
+        <div class="fb" id="fb-tf2"></div>
+      </div>
+      <div style="margin-top:.9rem;">
+        <p style="font-size:.87rem;color:#94a3b8;margin-bottom:.5rem;">&ldquo;Si sangra mucho, lo primero es aplicar un torniquete.&rdquo;</p>
+        <div style="display:flex;gap:8px;">
+          <button class="mc-opt" style="flex:1;justify-content:center;" onclick="checkTF2('tf3',this,false)"><span class="ol">V</span>Verdadero</button>
+          <button class="mc-opt" style="flex:1;justify-content:center;" onclick="checkTF2('tf3',this,true)"><span class="ol">F</span>Falso</button>
+        </div>
+        <div class="fb" id="fb-tf3"></div>
+      </div>
+    </div>
+  </div>
+  <div class="act-card" id="ac3">
+    <div class="act-header" onclick="toggleAct('ac3')"><div class="act-icon">&#129466;</div><div><div class="act-label">Actividad 3 &mdash; M&eacute;todo RICE</div><div class="act-meta">Orden correcto</div></div><div class="act-chevron">&#9660;</div></div>
+    <div class="act-body">
+      <div class="scenario">Durante un partido de baloncesto, Ana tuerce el tobillo y no puede apoyar. &iquest;Cu&aacute;l es el orden correcto del m&eacute;todo RICE?</div>
+      <ul class="mc-list">
+        <li class="mc-opt" onclick="checkMC('a3',this,false)"><span class="ol">A</span>Hielo &rarr; Vendaje &rarr; Reposo &rarr; Elevaci&oacute;n</li>
+        <li class="mc-opt" onclick="checkMC('a3',this,true)"><span class="ol">B</span>Reposo &rarr; Hielo &rarr; Compresi&oacute;n &rarr; Elevaci&oacute;n</li>
+        <li class="mc-opt" onclick="checkMC('a3',this,false)"><span class="ol">C</span>Compresi&oacute;n &rarr; Hielo &rarr; Reposo &rarr; Masaje</li>
+        <li class="mc-opt" onclick="checkMC('a3',this,false)"><span class="ol">D</span>Elevaci&oacute;n &rarr; Reposo &rarr; Hielo &rarr; Compresi&oacute;n</li>
+      </ul>
+      <div class="fb" id="fb-a3"></div>
+    </div>
+  </div>
+  <div class="act-card" id="ac4">
+    <div class="act-header" onclick="toggleAct('ac4')"><div class="act-icon">&#10084;&#65039;</div><div><div class="act-label">Actividad 4 &mdash; RCP</div><div class="act-meta">Elecci&oacute;n m&uacute;ltiple</div></div><div class="act-chevron">&#9660;</div></div>
+    <div class="act-body">
+      <div class="scenario">Un jugador de 45 a&ntilde;os se desploma en la pista y no respira. Hay 3 personas m&aacute;s cerca. <strong>&iquest;Qu&eacute; haces primero?</strong></div>
+      <ul class="mc-list">
+        <li class="mc-opt" onclick="checkMC('a4',this,false)"><span class="ol">A</span>Inicio la RCP inmediatamente yo solo.</li>
+        <li class="mc-opt" onclick="checkMC('a4',this,false)"><span class="ol">B</span>Intento despertarle d&aacute;ndole agua.</li>
+        <li class="mc-opt" onclick="checkMC('a4',this,true)"><span class="ol">C</span>Pido a alguien que llame al 112 y busque el DEA mientras yo inicio la RCP.</li>
+        <li class="mc-opt" onclick="checkMC('a4',this,false)"><span class="ol">D</span>Espero a que llegue alguien m&aacute;s cualificado.</li>
+      </ul>
+      <div class="fb" id="fb-a4"></div>
+    </div>
+  </div>
+  <div class="act-card" id="ac5">
+    <div class="act-header" onclick="toggleAct('ac5')"><div class="act-icon">&#129336;</div><div><div class="act-label">Actividad 5 &mdash; Heimlich</div><div class="act-meta">Elecci&oacute;n m&uacute;ltiple</div></div><div class="act-chevron">&#9660;</div></div>
+    <div class="act-body">
+      <div class="scenario">En el vestuario, un compa&ntilde;ero se atraganta y no puede hablar ni toser. <strong>&iquest;Cu&aacute;l es la secuencia correcta?</strong></div>
+      <ul class="mc-list">
+        <li class="mc-opt" onclick="checkMC('a5',this,false)"><span class="ol">A</span>Darle agua para que baje el trozo.</li>
+        <li class="mc-opt" onclick="checkMC('a5',this,false)"><span class="ol">B</span>Ponerle boca abajo y golpear la espalda.</li>
+        <li class="mc-opt" onclick="checkMC('a5',this,true)"><span class="ol">C</span>5 golpes en la espalda y si no mejora, compresiones abdominales hacia arriba.</li>
+        <li class="mc-opt" onclick="checkMC('a5',this,false)"><span class="ol">D</span>Meter los dedos en la boca para sacar el trozo.</li>
+      </ul>
+      <div class="fb" id="fb-a5"></div>
+    </div>
+  </div>
+  <div class="nav-row"><button class="btn btn-red" onclick="goTo('s4')">Siguiente: Quiz final &rarr;</button></div>
+</div>
+
+<!-- QUIZ -->
+<div id="s4" class="screen">
+  <div class="top-nav"><div class="nav-steps" id="ns4"></div><button class="btn btn-ghost btn-sm" onclick="goTo('s3')">&larr; Atr&aacute;s</button></div>
+  <div class="s-eyebrow">Evaluaci&oacute;n</div>
+  <div class="s-title">Quiz Final</div>
+  <p class="s-sub" id="q-counter">Pregunta 1 de 8</p>
+  <div class="quiz-prog-wrap"><div class="quiz-prog-bar" id="q-bar" style="width:0%"></div></div>
+  <div class="quiz-card">
+    <div class="q-badge"><span id="q-num">Pregunta 1</span><span id="q-attempt-badge" class="q-badge-status"></span></div>
+    <div class="q-text" id="q-text"></div>
+    <ul class="q-opts" id="q-opts"></ul>
+    <div class="q-fb" id="q-fb"></div>
+  </div>
+  <div class="q-nav">
+    <span class="q-attempts" id="q-hint">Intento 1 de 2</span>
+    <button class="btn btn-blue" id="q-next" style="display:none" onclick="nextQ()">Siguiente &rarr;</button>
+  </div>
+</div>
+
+<!-- CASO CLINICO -->
+<div id="s5" class="screen">
+  <div class="top-nav"><div class="nav-steps" id="ns5"></div></div>
+  <div class="s-eyebrow">Caso cl&iacute;nico aleatorio</div>
+  <div class="s-title">Tu caso personal</div>
+  <p class="s-sub">Lee el caso, reflexiona y escribe tus respuestas. Aparecer&aacute;n en tu informe final.</p>
+  <div class="caso-card">
+    <span class="caso-badge">&#127973; Caso cl&iacute;nico</span>
+    <div class="caso-body" id="caso-text"></div>
+  </div>
+  <div>
+    <div style="margin-bottom:.75rem;">
+      <p style="font-size:.82rem;font-weight:700;color:#00b4d8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.3rem;">1. &iquest;Cu&aacute;l es tu primera actuaci&oacute;n seg&uacute;n el protocolo PAS?</p>
+      <textarea id="r1" rows="3" placeholder="Escribe aqu&iacute; tu respuesta..."></textarea>
+    </div>
+    <div style="margin-bottom:.75rem;">
+      <p style="font-size:.82rem;font-weight:700;color:#00b4d8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.3rem;">2. &iquest;Qu&eacute; t&eacute;cnica o m&eacute;todo aplicar&iacute;as y en qu&eacute; orden?</p>
+      <textarea id="r2" rows="3" placeholder="Escribe aqu&iacute; tu respuesta..."></textarea>
+    </div>
+    <div style="margin-bottom:.75rem;">
+      <p style="font-size:.82rem;font-weight:700;color:#00b4d8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.3rem;">3. &iquest;En qu&eacute; momento llamar&iacute;as al 112 y qu&eacute; informaci&oacute;n dar&iacute;as?</p>
+      <textarea id="r3" rows="3" placeholder="Escribe aqu&iacute; tu respuesta..."></textarea>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-red" onclick="goToNombre()">Finalizar y ver mi informe &rarr;</button>
+    <button class="btn btn-ghost btn-sm" onclick="sortearCaso()">&#128260; Nuevo caso</button>
+  </div>
+</div>
+
+<!-- NOMBRE -->
+<div id="s6" class="screen">
+  <div class="top-nav"><div class="nav-steps" id="ns6"></div></div>
+  <div class="s-eyebrow">Casi listo</div>
+  <div class="s-title">Introduce tu nombre</div>
+  <p class="s-sub">Tu nombre, nota, hora exacta y respuestas aparecer&aacute;n en el informe. Cada informe es &uacute;nico e irrepetible.</p>
+  <div class="nombre-card">
+    <p style="font-size:.88rem;color:#64748b;line-height:1.65;">Escribe tu <strong style="color:#e2e8f0;">nombre y apellidos completos</strong> tal como aparecen en el cuaderno de clase.</p>
+    <input type="text" class="nombre-input" id="nombre-input" placeholder="Nombre Apellido1 Apellido2" autocomplete="off" spellcheck="false">
+    <p style="font-size:.78rem;color:#334155;margin-top:.75rem;text-align:center;">&#128274; El informe incluye fecha y hora exactas. Cada pantallazo es &uacute;nico e irrepetible.</p>
+  </div>
+  <div class="nav-row" style="justify-content:center;">
+    <button class="btn btn-red" onclick="generarInforme()">Generar mi informe &rarr;</button>
+  </div>
+  <p style="font-size:.78rem;color:#f72585;text-align:center;margin-top:.75rem;display:none;" id="nombre-error">Por favor, escribe tu nombre completo (m&iacute;nimo 4 caracteres).</p>
+</div>
+
+<!-- INFORME FINAL -->
+<div id="s7" class="screen">
+  <div class="top-nav"><div class="nav-steps" id="ns7"></div></div>
+  <div class="instruccion-foto">&#128247; <strong>Haz una captura de pantalla</strong> de este informe completo y env&iacute;asela a tu profesor/a por Aules. Despl&aacute;zate hasta el final para capturar todo el contenido.</div>
+  <div class="cert-wrap">
+    <div class="cert-header">
+      <div class="cert-logo">&#128657;</div>
+      <div class="cert-title">Informe de Evaluaci&oacute;n</div>
+      <div class="cert-subtitle">Primeros Auxilios en el Deporte &mdash; 4&ordm; ESO &middot; Educaci&oacute;n F&iacute;sica</div>
+      <div class="cert-nombre" id="cert-nombre"></div>
+      <div class="cert-curso">IES Valencia &middot; Curso 2025&ndash;2026</div>
+    </div>
+    <div class="cert-score-row">
+      <div class="cert-ring" id="cert-ring">
+        <div class="cert-nota" id="cert-nota"></div>
+        <div class="cert-nota-lbl">NOTA /10</div>
+      </div>
+      <div class="cert-score-detail">
+        <div class="cert-score-title" id="cert-score-title"></div>
+        <div class="cert-score-sub" id="cert-score-sub"></div>
+        <div class="pct-bar-wrap"><div class="pct-bar" id="cert-pct-bar"></div></div>
+      </div>
+    </div>
+    <div class="cert-meta-row">
+      <div class="cert-meta-item"><div class="cert-meta-label">Fecha</div><div class="cert-meta-value" id="cert-fecha"></div></div>
+      <div class="cert-meta-item"><div class="cert-meta-label">Hora exacta</div><div class="cert-meta-value" id="cert-hora"></div></div>
+      <div class="cert-meta-item"><div class="cert-meta-label">Aciertos 1&ordf; vez</div><div class="cert-meta-value" id="cert-aciertos"></div></div>
+      <div class="cert-meta-item"><div class="cert-meta-label">C&oacute;digo &uacute;nico</div><div class="cert-meta-value" id="cert-codigo"></div></div>
+    </div>
+    <div class="q-desglose">
+      <div class="q-desglose-title">&#128221; Detalle pregunta a pregunta</div>
+      <div id="cert-q-desglose"></div>
+    </div>
+    <div class="cert-caso-section">
+      <div class="cert-caso-title">&#128196; Respuestas al Caso Cl&iacute;nico</div>
+      <div style="background:#0a1118;border-radius:10px;padding:.75rem 1rem;margin-bottom:.9rem;font-size:.82rem;color:#475569;line-height:1.6;font-style:italic;" id="cert-caso-enunciado"></div>
+      <div class="cert-caso-q">1. Primera actuaci&oacute;n seg&uacute;n el protocolo PAS</div>
+      <div class="cert-caso-r" id="cert-r1"></div>
+      <div class="cert-caso-q">2. T&eacute;cnica o m&eacute;todo y orden de aplicaci&oacute;n</div>
+      <div class="cert-caso-r" id="cert-r2"></div>
+      <div class="cert-caso-q">3. Momento para llamar al 112 e informaci&oacute;n a dar</div>
+      <div class="cert-caso-r" id="cert-r3"></div>
+    </div>
+    <div class="cert-footer">
+      <div style="font-size:.78rem;color:#334155;margin-bottom:.4rem;">Documento generado autom&aacute;ticamente &middot; Primeros Auxilios en el Deporte &middot; 4&ordm; ESO Valencia</div>
+      <div class="cert-code" id="cert-code-bottom"></div>
+    </div>
+  </div>
+  <div class="nav-row" style="justify-content:center;">
+    <button class="btn btn-ghost btn-sm" onclick="goTo('s0')">&#127968; Volver al inicio</button>
+  </div>
+</div>
+</div>
+
+<script>
+// ==========================================
+// BANCO DE PREGUNTAS (40 preguntas, 8 temas)
+// ==========================================
+var BANCO = [
+  // --- PAS (8 preguntas) ---
+  {tema:'PAS', pregunta:'Cual es el orden correcto del protocolo PAS?', opciones:['Avisar, Proteger, Socorrer','Socorrer, Proteger, Avisar','Proteger, Avisar, Socorrer','Proteger, Socorrer, Avisar'], correcta:2, explicacion:'El orden es siempre Proteger primero, luego Avisar al 112, y finalmente Socorrer a la victima.'},
+  {tema:'PAS', pregunta:'En el protocolo PAS, por que es lo primero proteger la zona?', opciones:['Para ganar tiempo antes de llamar al 112','Para evitar que el socorrista se convierta en una nueva victima','Porque la ley lo exige','Para tranquilizar a los testigos'], correcta:1, explicacion:'Si no aseguramos la zona primero, corremos el riesgo de convertirnos en una segunda victima y empeorar la situacion.'},
+  {tema:'PAS', pregunta:'Estas en un partido de rugby y un jugador queda inconsciente tras un placaje. El primer paso es...', opciones:['Revisar si respira','Parar el juego y alejar a los demas jugadores','Llamar al 112 inmediatamente','Ponerle en posicion lateral de seguridad'], correcta:1, explicacion:'Primero proteger: parar el juego y crear una zona segura alrededor de la victima antes de cualquier otra accion.'},
+  {tema:'PAS', pregunta:'Al llamar al 112 en una emergencia deportiva, que dato debes dar primero?', opciones:['Tu nombre completo','El tipo de lesion exacta','La ubicacion exacta del accidente','El numero de la poliza del accidentado'], correcta:2, explicacion:'La ubicacion exacta es lo mas urgente para que los servicios de emergencia puedan llegar lo antes posible.'},
+  {tema:'PAS', pregunta:'Un companero se cae de la bicicleta en un carril bici y queda inconsciente. Hay coches cerca. Cual es tu primera accion?', opciones:['Iniciar la RCP inmediatamente','Moverlo a la acera para ponerlo a salvo','Senalizar la zona para alertar a los conductores antes de acercarte','Buscar su telefono para avisar a su familia'], correcta:2, explicacion:'Proteger primero: senalizar para que los coches paren antes de acercarte a la victima.'},
+  {tema:'PAS', pregunta:'Que significa la "A" del protocolo PAS?', opciones:['Atender a la victima','Avisar a los servicios de emergencia','Asegurar la via aerea','Aplicar los primeros auxilios'], correcta:1, explicacion:'A es de Avisar. Hay que llamar al 112 o pedir a alguien concreto que lo haga lo antes posible.'},
+  {tema:'PAS', pregunta:'Cuando debes colgar el telefono tras llamar al 112?', opciones:['Cuando el operador te haya dado todas las instrucciones','Cuando creas que ya has dado suficiente informacion','Tan pronto como hayas dado la ubicacion','Cuando llegue la ambulancia'], correcta:0, explicacion:'No debes colgar hasta que el operador del 112 te lo indique. Puede darte instrucciones vitales mientras esperas.'},
+  {tema:'PAS', pregunta:'En una piscina cubierta, un nadador pierde el conocimiento en el agua. Cual es el primer paso del PAS?', opciones:['Saltar al agua para sacarlo','Asegurarte de que puedes entrar al agua sin riesgo para ti','Gritar pidiendo ayuda al socorrista','Llamar al 112 desde el movil'], correcta:1, explicacion:'Tu seguridad es siempre lo primero. Si no sabes nadar o hay riesgo, no entres al agua: busca al socorrista.'},
+
+  // --- HEMORRAGIAS (8 preguntas) ---
+  {tema:'Hemorragias', pregunta:'Ante una hemorragia externa abundante en el campo de juego, cual es la primera medida?', opciones:['Aplicar un torniquete','Lavar la herida con agua','Aplicar compresion directa con gasa o tela limpia','Elevar la zona sin comprimir'], correcta:2, explicacion:'La compresion directa es siempre la primera medida. El torniquete es el ultimo recurso para casos extremos.'},
+  {tema:'Hemorragias', pregunta:'Cuanto tiempo minimo debes mantener la compresion directa sobre una herida que sangra?', opciones:['2 minutos','5 minutos','10 minutos','20 minutos'], correcta:2, explicacion:'Al menos 10 minutos de compresion continua para permitir que se forme el coagulo y pare el sangrado.'},
+  {tema:'Hemorragias', pregunta:'La gasa que aplicas sobre la herida se empapa de sangre. Que debes hacer?', opciones:['Retirarla y poner una nueva','Anadir mas gasa encima sin retirar la anterior','Lavar la herida y empezar de nuevo','Aflojar la compresion para que circule la sangre'], correcta:1, explicacion:'Nunca retires la gasa: romperia el coagulo en formacion. Anade mas material encima y sigue presionando.'},
+  {tema:'Hemorragias', pregunta:'Para que sirve elevar el miembro con una hemorragia en la pierna?', opciones:['Para reducir el dolor','Para evitar infecciones','Para disminuir la presion sanguinea en la zona y reducir el sangrado','Para que la victima este mas comoda'], correcta:2, explicacion:'Elevar el miembro por encima del corazon reduce la presion hidrostatica y ayuda a controlar el sangrado.'},
+  {tema:'Hemorragias', pregunta:'Cual de estas es una senal de hemorragia arterial grave que requiere llamar al 112 urgente?', opciones:['Sangrado lento y oscuro','Sangrado que forma costra rapidamente','Sangre roja brillante que sale a borbotones','Pequeno hematoma sin herida abierta'], correcta:2, explicacion:'La sangre roja brillante que sale a presion indica herida arterial. Es una emergencia grave que requiere atencion inmediata.'},
+  {tema:'Hemorragias', pregunta:'En que situacion esta justificado usar un torniquete?', opciones:['En cualquier corte que sangre','Solo cuando no hay gasas disponibles','En hemorragias masivas o amputaciones cuando la compresion directa no funciona','Siempre antes que la compresion directa'], correcta:2, explicacion:'El torniquete es el ultimo recurso. Solo se usa en hemorragias masivas o amputaciones donde la compresion directa es insuficiente.'},
+  {tema:'Hemorragias', pregunta:'Por que debes protegerte con guantes antes de atender una hemorragia?', opciones:['Para no manchar la ropa','Porque la sangre puede transmitir enfermedades infecciosas','Porque la ley lo obliga siempre','Para tener mas fuerza al comprimir'], correcta:1, explicacion:'La sangre puede contener patogenos (VIH, hepatitis...). Si no hay guantes, usa una bolsa de plastico o varios pasos de tela.'},
+  {tema:'Hemorragias', pregunta:'Un jugador de futbol sala tiene una hemorragia nasal tras un golpe. Que posicion es correcta?', opciones:['Tumbado boca arriba con la cabeza hacia atras','Sentado ligeramente inclinado hacia adelante, comprimiendo el tabique','De pie con la cabeza muy elevada','Tumbado de lado con la cabeza baja'], correcta:1, explicacion:'Sentado e inclinado ligeramente hacia adelante para evitar tragar sangre, comprimiendo el tabique nasal con los dedos durante 10 minutos.'},
+
+  // --- ESGUINCES / RICE (8 preguntas) ---
+  {tema:'Esguinces', pregunta:'Que significa el acronimo RICE en el tratamiento de esguinces?', opciones:['Reposo, Inmovilizacion, Compresion, Evaluacion','Reposo, Hielo, Compresion, Elevacion','Rehabilitacion, Hielo, Calor, Ejercicio','Reposo, Inflamacion, Compresion, Emergencia'], correcta:1, explicacion:'RICE: Rest (Reposo), Ice (Hielo), Compression (Compresion), Elevation (Elevacion). Es el protocolo estandar ante lesiones de tejidos blandos.'},
+  {tema:'Esguinces', pregunta:'Durante cuanto tiempo se aplica el hielo en cada sesion para un esguince?', opciones:['5 minutos','15-20 minutos','45 minutos','Hasta que deje de doler'], correcta:1, explicacion:'Se aplica frio durante 15-20 minutos. Mas tiempo puede causar quemadura por frio. Se repite cada 2 horas las primeras 48 horas.'},
+  {tema:'Esguinces', pregunta:'Por que no se aplica el hielo directamente sobre la piel en un esguince?', opciones:['Porque no hace efecto','Porque puede causar una quemadura por frio','Porque aumenta la inflamacion','Porque esta prohibido en primeros auxilios'], correcta:1, explicacion:'El hielo directo sobre la piel puede causar una lesion por congelacion. Siempre se envuelve en un pano o toalla.'},
+  {tema:'Esguinces', pregunta:'Un jugador de balonmano tuerce el tobillo y dice que puede aguantar y seguir jugando. Que haces?', opciones:['Le dejas continuar si puede apoyar','Le aplicas vendaje y le permites jugar','Le retiras del juego e inicias el protocolo RICE','Le das un masaje para que se recupere rapido'], correcta:2, explicacion:'Hay que parar la actividad inmediatamente. Continuar con un esguince puede convertirlo en una lesion mucho mas grave.'},
+  {tema:'Esguinces', pregunta:'Que diferencia un esguince de una posible fractura en el campo de juego?', opciones:['El nivel de dolor, que es mayor en el esguince','La deformidad visible y la incapacidad total de apoyar sugieren fractura','El color de la zona, que es mas rojo en la fractura','La hinch','azon, que solo aparece en esguinces'], correcta:1, explicacion:'Deformidad visible, crepitacion (sonido al mover) o incapacidad total de apoyar son senales de posible fractura. Inmovilizar y llamar al 112.'},
+  {tema:'Esguinces', pregunta:'Para que sirve la venda compresiva en el metodo RICE?', opciones:['Para inmovilizar completamente la articulacion','Para reducir el edema (hinchazon) y dar soporte','Para cortar la circulacion y reducir el sangrado interno','Para calentar la zona y acelerar la curacion'], correcta:1, explicacion:'La compresion con venda elastica reduce la hinchazon y da soporte a la articulacion. No debe ser tan apretada que adormezca la zona.'},
+  {tema:'Esguinces', pregunta:'Cuantas horas al dia se recomienda repetir la aplicacion de frio las primeras 48 horas?', opciones:['Una vez al dia','Cada 30 minutos','Cada 2 horas','Solo cuando duele mucho'], correcta:2, explicacion:'Se recomienda aplicar frio cada 2 horas durante 15-20 minutos las primeras 48 horas para controlar la inflamacion.'},
+  {tema:'Esguinces', pregunta:'Por que todo esguince debe ser valorado por un medico aunque parezca leve?', opciones:['Es obligatorio por ley en el deporte escolar','Para obtener el parte de lesiones','Para descartar una fractura y determinar el grado del esguince','Solo los esguinces de tobillo necesitan valoracion medica'], correcta:2, explicacion:'Solo una radiografia puede descartar fractura con certeza. El medico determina el grado del esguince y el tratamiento adecuado.'},
+
+  // --- RCP (8 preguntas) ---
+  {tema:'RCP', pregunta:'Cuantas compresiones toracicas se realizan en cada ciclo de RCP basica?', opciones:['10 compresiones','15 compresiones','20 compresiones','30 compresiones'], correcta:3, explicacion:'En el ciclo estandar de RCP basica se realizan 30 compresiones toracicas seguidas de 2 ventilaciones de rescate.'},
+  {tema:'RCP', pregunta:'A que profundidad deben realizarse las compresiones toracicas en un adulto?', opciones:['2-3 cm','5-6 cm','8-9 cm','1-2 cm'], correcta:1, explicacion:'Las compresiones deben tener una profundidad de 5-6 cm en adultos para ser efectivas. Menos profundidad no genera suficiente flujo sanguineo.'},
+  {tema:'RCP', pregunta:'Cuantas ventilaciones de rescate se dan tras las 30 compresiones en la RCP?', opciones:['1 ventilacion','2 ventilaciones','3 ventilaciones','5 ventilaciones'], correcta:1, explicacion:'Tras 30 compresiones se dan 2 ventilaciones de rescate de aproximadamente 1 segundo cada una.'},
+  {tema:'RCP', pregunta:'En que superficie debe colocarse a la victima para realizar la RCP?', opciones:['Sobre una manta suave para no hacerle dano','Sentada con la espalda recta','Boca arriba en una superficie firme y plana','Boca abajo para facilitar la respiracion'], correcta:2, explicacion:'La victima debe estar boca arriba en una superficie dura y plana para que las compresiones sean eficaces.'},
+  {tema:'RCP', pregunta:'Cada cuantos minutos reduce la supervivencia en una parada cardiaca si no se inicia la RCP?', opciones:['Reduce un 5% cada 5 minutos','Reduce un 10% cada minuto','Reduce un 2% cada minuto','Reduce un 20% cada 10 minutos'], correcta:1, explicacion:'Cada minuto sin RCP reduce las posibilidades de supervivencia aproximadamente un 10%. Por eso es crucial actuar de inmediato.'},
+  {tema:'RCP', pregunta:'Donde se colocan las manos para realizar las compresiones toracicas?', opciones:['En el lado izquierdo del pecho, sobre el corazon','En el centro del esternon, entre los pezones','Sobre las costillas bajas del lado derecho','En la parte superior del esternon, cerca del cuello'], correcta:1, explicacion:'Las manos se colocan entrelazadas en el centro del esternon, a la altura de los pezones, con los brazos rectos.'},
+  {tema:'RCP', pregunta:'El DEA (Desfibrilador Externo Automatico) que instrucciones da cuando analiza el ritmo cardiaco?', opciones:['Instrucciones escritas en pantalla solo para medicos','Instrucciones de voz para cualquier persona','Solo una luz verde o roja','Ninguna instruccion, hay que saber usarlo de antemano'], correcta:1, explicacion:'El DEA da instrucciones de voz paso a paso. Cualquier persona sin formacion medica puede usarlo siguiendo sus indicaciones.'},
+  {tema:'RCP', pregunta:'Que debes hacer justo despues de que el DEA aplica una descarga?', opciones:['Esperar a que el DEA vuelva a analizar sin tocar a la victima','Retirar los electrodos del cuerpo','Reanudar inmediatamente la RCP durante 2 minutos','Comprobar el pulso durante 30 segundos'], correcta:2, explicacion:'Tras la descarga se reanuda inmediatamente la RCP (ciclos 30:2) durante 2 minutos antes de que el DEA vuelva a analizar el ritmo.'},
+
+  // --- HEIMLICH (8 preguntas) ---
+  {tema:'Heimlich', pregunta:'Que senal inequivoca indica que una persona se esta atragantando gravemente?', opciones:['Tose con mucha fuerza y expulsa saliva','No puede hablar, toser ni respirar y se lleva las manos al cuello','Tiene la cara roja y dice que le duele la garganta','Bebe agua rapidamente para desatascarse'], correcta:1, explicacion:'La senal clasica de atragantamiento grave es no poder hablar ni toser, con las manos en el cuello en signo de desesperacion.'},
+  {tema:'Heimlich', pregunta:'Cuantos golpes interescapulares se dan antes de pasar a las compresiones abdominales?', opciones:['2 golpes','3 golpes','5 golpes','10 golpes'], correcta:2, explicacion:'Se dan 5 golpes secos y fuertes en la zona interescapular (entre los omoplatos) con el talon de la mano. Si no funcionan, se pasa a 5 compresiones abdominales.'},
+  {tema:'Heimlich', pregunta:'Donde se coloca el punio para realizar la maniobra de Heimlich?', opciones:['Sobre el esternon, en el centro del pecho','Entre el ombligo y el esternon (boca del estomago)','Debajo del ombligo','En los costados de las costillas'], correcta:1, explicacion:'El punio se coloca en la zona epigastrica: entre el ombligo y el final del esternon. Con la otra mano se cubre y se empuja hacia adentro y arriba.'},
+  {tema:'Heimlich', pregunta:'En que direccion se realizan las compresiones abdominales en la maniobra de Heimlich?', opciones:['Hacia abajo y hacia afuera','Directamente hacia la columna vertebral','Hacia adentro y hacia arriba','Solo hacia adentro, horizontalmente'], correcta:2, explicacion:'Las compresiones deben ser bruscas hacia adentro y hacia arriba, para generar presion en el diafragma y expulsar el objeto.'},
+  {tema:'Heimlich', pregunta:'Si la persona que se atraganta pierde el conocimiento, que debes hacer?', opciones:['Continuar con la maniobra de Heimlich en el suelo','Ponerla en posicion lateral de seguridad','Llamar al 112 e iniciar la RCP','Intentar extraer el objeto con los dedos'], correcta:2, explicacion:'Si la victima pierde el conocimiento, se llama al 112 (si no se ha hecho) y se inicia la RCP. Las compresiones del pecho pueden expulsar el objeto.'},
+  {tema:'Heimlich', pregunta:'Por que no se debe aplicar la maniobra de Heimlich a bebes menores de 1 ano?', opciones:['Porque es demasiado dolorosa para ellos','Porque sus organos internos son muy fragiles y se pueden danyar','Porque no funciona en menores de esa edad','Porque solo se aplica a adultos'], correcta:1, explicacion:'En bebes se usan 5 golpes en la espalda y 5 compresiones toracicas suaves (nunca abdominales) porque sus organos son muy fragiles.'},
+  {tema:'Heimlich', pregunta:'Cuantas veces se repite la secuencia de golpes y compresiones en la maniobra de Heimlich?', opciones:['Solo una vez','Hasta 3 veces como maximo','Se alterna sin limite hasta que el objeto salga o la victima pierda el conocimiento','Exactamente 5 veces'], correcta:2, explicacion:'Se alterna 5 golpes interescapulares y 5 compresiones abdominales de forma continua hasta que el objeto sea expulsado.'},
+  {tema:'Heimlich', pregunta:'Que debes hacer despues de aplicar con exito la maniobra de Heimlich?', opciones:['Nada, si el objeto ha salido ya esta resuelto','Dar agua a la persona para aliviar la garganta','Asegurarte de que la persona sea valorada medicamente','Hacer que tosa fuerte para asegurarte de que no queda nada'], correcta:2, explicacion:'Aunque el objeto haya salido, la persona debe ser valorada por un medico para descartar lesiones internas producidas por las compresiones.'}
+];
+
+// ==========================================
+// BANCO DE CASOS CLINICOS (15 casos)
+// ==========================================
+var CASOS = [
+  {
+    titulo: 'Lesion en el partido de futbol sala',
+    texto: 'Durante un partido de futbol sala en el polideportivo municipal de Valencia, Carlos (16 anos) cae al suelo tras un choque y se produce una herida abierta en la espinilla derecha. La herida sangra de forma abundante. Carlos esta consciente, asustado y no puede ponerse en pie.',
+    pista: 'Pista educativa: Ante una hemorragia externa, la primera medida es siempre la compresion directa durante al menos 10 minutos sin levantar el aposito.'
+  },
+  {
+    titulo: 'Torcedura en el torneo de baloncesto',
+    texto: 'En un torneo de baloncesto 3x3, Lucia (15 anos) aterriza mal tras un salto y tuerce el tobillo izquierdo. Se escucha un chasquido. Lucia siente un dolor intenso, la zona se hincha rapidamente y no puede apoyar el pie. El tobillo comienza a ponerse morado.',
+    pista: 'Pista educativa: Ante un esguince aplica el metodo RICE: Reposo, Hielo (envuelto en un pano), Compresion y Elevacion. La deformidad o incapacidad total de apoyar puede indicar fractura.'
+  },
+  {
+    titulo: 'Parada cardiaca en el partido de padel',
+    texto: 'En una pista de padel cubierta, el padre de un alumno (47 anos) se lleva la mano al pecho durante el partido, pierde el equilibrio y cae al suelo. Al acercarte compruebas que no responde cuando le llamas por su nombre y no percibes respiracion normal. Hay otras dos personas en la instalacion.',
+    pista: 'Pista educativa: Ante una posible parada cardiorespiratoria actua sin demora: organiza a los presentes (uno llama al 112 y busca el DEA) y comienza la RCP con ciclos de 30 compresiones y 2 ventilaciones.'
+  },
+  {
+    titulo: 'Atragantamiento en el vestuario',
+    texto: 'Tras el entrenamiento de voleibol, Marc (15 anos) come un platano rapidamente en el vestuario. De repente se lleva las manos al cuello, se pone rojo, no puede hablar ni toser y tiene una expresion de panico. Sus companeros le miran sin saber que hacer.',
+    pista: 'Pista educativa: Si la persona no puede toser ni hablar, aplica 5 golpes interescapulares con el talon de la mano y si no mejora, 5 compresiones abdominales de Heimlich hacia adentro y arriba.'
+  },
+  {
+    titulo: 'Caida en la clase de atletismo',
+    texto: 'Durante una clase de atletismo en la pista del instituto, Alba (14 anos) tropieza con una valla y cae sobre el asfalto. Tiene una herida superficial en la rodilla que sangra moderadamente y una abrasion en la palma de la mano. Alba esta consciente y llora de dolor.',
+    pista: 'Pista educativa: Aplica el protocolo PAS. La herida requiere compresion directa. Las abrasiones deben limpiarse bien para evitar infecciones. Valora si necesita atencion medica.'
+  },
+  {
+    titulo: 'Esguince en el partido de balonmano',
+    texto: 'En un partido de balonmano, Diego (16 anos) choca con otro jugador y cae sobre la muneca izquierda. Tiene la muneca inflamada, le duele mucho al intentar moverla y hay una ligera deformidad visible. Diego asegura que puede seguir jugando.',
+    pista: 'Pista educativa: La deformidad visible puede indicar fractura. Nunca dejes continuar a alguien con posible fractura. Inmoviliza la zona tal como esta y traslada a urgencias o llama al 112.'
+  },
+  {
+    titulo: 'Hemorragia nasal en el campo de rugby',
+    texto: 'Durante un entrenamiento de rugby, Paula (16 anos) recibe un golpe accidental en la nariz. Comienza a sangrar abundantemente por ambas fosas nasales. Paula esta consciente pero asustada y quiere tumbarse boca arriba. La hemorragia no para pasados 5 minutos.',
+    pista: 'Pista educativa: En una hemorragia nasal, la posicion correcta es sentado ligeramente inclinado hacia adelante, comprimiendo el tabique nasal con los dedos. Si no cede en 10 minutos, llamar al 112.'
+  },
+  {
+    titulo: 'Desfallecimiento en la piscina',
+    texto: 'Al terminar un entrenamiento de natacion, Ivan (15 anos) sale de la piscina, se marea y cae al suelo perdiendo el conocimiento. Al examinarle, respira con normalidad aunque superficialmente. Tiene la cara muy palida y sudorada. Esta en el suelo de la zona de duchas.',
+    pista: 'Pista educativa: Si la victima respira pero esta inconsciente, coloca en posicion lateral de seguridad para evitar que se ahogue. Sigue el protocolo PAS: proteger, avisar al 112 y socorrer vigilando la respiracion.'
+  },
+  {
+    titulo: 'Torcedura en el entrenamiento de crossfit',
+    texto: 'En una clase de crossfit en el polideportivo, Sandra (17 anos) levanta mal el peso en un ejercicio y siente un crujido en la rodilla derecha. La rodilla comienza a hincharse rapidamente, el dolor es muy intenso y no puede doblarla ni extenderla completamente.',
+    pista: 'Pista educativa: Aplica el metodo RICE inmediatamente: Reposo (sin cargar peso), Hielo envuelto en pano durante 20 minutos, Compresion suave y Elevacion. Debe ser valorada medicamente urgente.'
+  },
+  {
+    titulo: 'Golpe en la cabeza jugando al futbol',
+    texto: 'En un partido de futbol en el patio del instituto, Jordi (15 anos) choca cabeza contra cabeza con un companero. Jordi pierde el conocimiento durante unos segundos, luego vuelve en si pero esta confuso, no recuerda que ha pasado y se queja de dolor de cabeza intenso.',
+    pista: 'Pista educativa: Cualquier perdida de conocimiento, aunque sea breve, tras un golpe en la cabeza es una urgencia medica. No muevas al accidentado, aplica el PAS y llama al 112. Posible traumatismo craneoencefalico.'
+  },
+  {
+    titulo: 'Atragantamiento durante el descanso',
+    texto: 'En el descanso de un partido de tenis, la entrenadora (45 anos) se atraganta con un trozo de manzana mientras habla. Intenta toser pero no puede, se pone palida, no emite ningun sonido y senala su garganta con ambas manos. Hay tres alumnos presentes.',
+    pista: 'Pista educativa: La senal de las dos manos en la garganta es la senal universal de atragantamiento. Actua de inmediato con la secuencia de 5 golpes interescapulares y si no mejora, 5 compresiones de Heimlich.'
+  },
+  {
+    titulo: 'Caida en el rocódromo del instituto',
+    texto: 'En la clase de escalada en el gimnasio del instituto, Pedro (16 anos) cae desde una altura de 1,5 metros y aterriza sobre el brazo derecho. El brazo tiene una deformidad clara a mitad del antebrazo y Pedro siente un dolor agudo. Hay una pequena herida abierta sobre la deformidad.',
+    pista: 'Pista educativa: La deformidad y la herida abierta sobre el hueso indican posible fractura abierta. No intentes reducir la fractura. Cubre la herida con un aposito limpio sin presionar el hueso, inmoviliza y llama al 112.'
+  },
+  {
+    titulo: 'Reaccion alergica en el campo de deportes',
+    texto: 'Tras un entrenamiento al aire libre, Monica (15 anos) es picada por una avispa. A los pocos minutos comienza a hincharse la cara, tiene dificultad para respirar, le salen ronchas por todo el cuerpo y dice que se encuentra muy mal. Monica no lleva Epipen.',
+    pista: 'Pista educativa: Estos son signos de reaccion alergica grave (anafilaxia). Es una emergencia vital: llama al 112 de inmediato. Si la victima tiene dificultad para respirar, mantela sentada. Si pierde el conocimiento y no respira, inicia RCP.'
+  },
+  {
+    titulo: 'Golpe en el abdomen durante el partido de hockey',
+    texto: 'En un partido de hockey sobre hierba, Adrian (16 anos) recibe un golpe fuerte del stick en el abdomen. Inicialmente parece estar bien pero a los 5 minutos se dobla de dolor, tiene el abdomen muy rigido y duro, palidez intensa y suda frio.',
+    pista: 'Pista educativa: El abdomen rigido y duro, la palidez y el sudor frio tras un golpe pueden indicar hemorragia interna. Aunque no haya herida visible, es una emergencia: llama al 112, tumba a la victima y vigila las constantes.'
+  },
+  {
+    titulo: 'Convulsion en la pista de atletismo',
+    texto: 'Al finalizar una carrera de 800 metros en la pista de atletismo, Elena (15 anos) cae al suelo y comienza a tener movimientos convulsivos en todo el cuerpo. La convulsion dura aproximadamente 2 minutos. Hay varios companeros y el profesor de EF presentes.',
+    pista: 'Pista educativa: Durante una convulsion: no sujetes a la persona, aleja objetos peligrosos y pon algo blando bajo su cabeza. Cuando pare, coloca en posicion lateral de seguridad. Llama al 112 si es la primera convulsion o dura mas de 5 minutos.'
+  }
+];
+
+// ==========================================
+// LOGICA PRINCIPAL
+// ==========================================
+var SCREENS = ['s0','s1','s2','s3','s4','s5','s6','s7'];
+var quizData = [];
+var curQ = 0;
+var resultados = [];
+var casoActual = null;
+
+function goTo(id) {
+  SCREENS.forEach(function(s){ document.getElementById(s).classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  updateNavSteps(id);
+  if(id === 's4') iniciarQuiz();
+  if(id === 's5') sortearCaso();
+}
+
+function updateNavSteps(activeId) {
+  var idx = SCREENS.indexOf(activeId);
+  SCREENS.slice(1).forEach(function(s) {
+    var el = document.getElementById('ns' + s.replace('s',''));
+    if(!el) return;
+    el.innerHTML = '';
+    SCREENS.slice(1).forEach(function(_, j) {
+      var d = document.createElement('div');
+      d.className = 'nav-step' + (j < idx-1 ? ' done' : j === idx-1 ? ' active' : '');
+      el.appendChild(d);
+    });
+  });
+}
+
+function openTab(i) {
+  document.querySelectorAll('.tab-pane').forEach(function(p,j){ p.classList.toggle('active', j===i); });
+  document.querySelectorAll('.tab-btn').forEach(function(b,j){ b.classList.toggle('active', j===i); });
+}
+function toggleAct(id) { document.getElementById(id).classList.toggle('open'); }
+
+// Actividades fijas
+var actCorrect = {'a1':1,'a3':1,'a4':2,'a5':2};
+var fbAct = {
+  'a1':{ok:'Correcto. Primero proteger: parar el juego y asegurar la zona. Nunca muevas a alguien con posible traumatismo craneal.',ko:'No es correcto. Recuerda: Proteger, Avisar, Socorrer. Nunca muevas a alguien con posible lesion cervical.'},
+  'a3':{ok:'Perfecto. R-I-C-E: Reposo, Hielo, Compresion, Elevacion. Es el orden correcto.',ko:'No es correcto. El orden RICE es: Reposo, Hielo, Compresion, Elevacion.'},
+  'a4':{ok:'Excelente. Siempre hay que delegar el 112 y el DEA en otra persona mientras tu inicias la RCP.',ko:'Incorrecto. Una persona llama al 112 y busca el DEA mientras tu inicias la RCP sin perder tiempo.'},
+  'a5':{ok:'Correcto. Secuencia: 5 golpes interescapulares y si no mejora, 5 compresiones de Heimlich, alternando.',ko:'No es correcto. Nunca agua ni dedos. La secuencia es 5 golpes en espalda y si no mejora, compresiones abdominales hacia arriba.'}
+};
+function checkMC(actId, el, correct) {
+  if(el.classList.contains('locked')) return;
+  var opts = el.parentElement.querySelectorAll('.mc-opt');
+  opts.forEach(function(o){ o.classList.add('locked'); o.onclick=null; });
+  el.classList.add(correct ? 'correct' : 'wrong');
+  var fb = document.getElementById('fb-'+actId);
+  fb.textContent = (correct ? '\u2705 ' : '\u274C ') + fbAct[actId][correct?'ok':'ko'];
+  fb.className = 'fb show ' + (correct?'ok':'ko');
+  if(!correct) {
+    setTimeout(function(){
+      opts.forEach(function(o){ o.classList.remove('locked','correct','wrong'); });
+      fb.className = 'fb';
+      var ci = actCorrect[actId];
+      opts.forEach(function(o,i){ o.onclick = function(){ checkMC(actId,this,i===ci); }; });
+    }, 1600);
+  }
+}
+var tfData = {
+  'tf1':{correct:false,ok:'Falso. No levantes la gasa: romperia el coagulo en formacion. Anade mas material encima.',ko:'Es Falso. Levantar la gasa interrumpe la formacion del coagulo. Anade mas encima y sigue presionando.'},
+  'tf2':{correct:true,ok:'Verdadero. Elevar el miembro reduce la presion sanguinea en la zona y ayuda a controlar el sangrado.',ko:'Es Verdadero. La elevacion disminuye la presion hidrostatica y ayuda a controlar la hemorragia.'},
+  'tf3':{correct:false,ok:'Falso. La compresion directa es siempre lo primero. El torniquete es el ultimo recurso para casos extremos.',ko:'Es Falso. Nunca el torniquete como primera medida. Primero compresion directa durante al menos 10 minutos.'}
+};
+function checkTF2(id, el, answer) {
+  if(el.classList.contains('locked')) return;
+  var correct = (answer === tfData[id].correct);
+  var btns = el.parentElement.querySelectorAll('.mc-opt');
+  btns.forEach(function(b){ b.classList.add('locked'); b.onclick=null; });
+  el.classList.add(correct ? 'correct' : 'wrong');
+  var fb = document.getElementById('fb-'+id);
+  fb.textContent = (correct ? '\u2705 ' : '\u274C ') + tfData[id][correct?'ok':'ko'];
+  fb.className = 'fb show ' + (correct?'ok':'ko');
+  if(!correct) {
+    setTimeout(function(){
+      btns.forEach(function(b){ b.classList.remove('locked','correct','wrong'); });
+      fb.className = 'fb';
+      btns[0].onclick = function(){ checkTF2(id,this,true); };
+      btns[1].onclick = function(){ checkTF2(id,this,false); };
+    }, 1600);
+  }
+}
+
+// ==========================================
+// QUIZ - sorteo aleatorio con representacion
+// ==========================================
+function shuffle(arr) {
+  var a = arr.slice();
+  for(var i = a.length-1; i > 0; i--) {
+    var j = Math.floor(Math.random()*(i+1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function iniciarQuiz() {
+  // 8 preguntas: 2 por tema, mezcladas aleatoriamente
+  var temas = ['PAS','Hemorragias','Esguinces','RCP','Heimlich'];
+  var seleccion = [];
+  temas.forEach(function(tema) {
+    var delTema = BANCO.filter(function(q){ return q.tema === tema; });
+    var mezcladas = shuffle(delTema);
+    // Coger las primeras 2 (con variacion aleatoria diferente para cada alumno)
+    var n = tema === 'PAS' || tema === 'RCP' ? 2 : tema === 'Hemorragias' ? 2 : tema === 'Esguinces' ? 2 : 2;
+    for(var i=0; i<n && i<mezcladas.length; i++) seleccion.push(mezcladas[i]);
+  });
+  // Mezclar el orden de las preguntas
+  quizData = shuffle(seleccion).slice(0, 8);
+  curQ = 0;
+  resultados = [];
+  renderQ();
+}
+
+function renderQ() {
+  var q = quizData[curQ];
+  var total = quizData.length;
+  document.getElementById('q-num').textContent = 'Pregunta ' + (curQ+1);
+  document.getElementById('q-counter').textContent = 'Pregunta ' + (curQ+1) + ' de ' + total + ' \u00b7 Tema: ' + q.tema;
+  document.getElementById('q-bar').style.width = (curQ/total*100) + '%';
+  document.getElementById('q-text').textContent = q.pregunta;
+  document.getElementById('q-attempt-badge').textContent = '';
+  document.getElementById('q-attempt-badge').className = 'q-badge-status';
+
+  // Mezclar tambien el orden de las opciones para cada alumno
+  var indices = shuffle([0,1,2,3]);
+  var nuevaCorrecta = indices.indexOf(q.correcta);
+  var opcionesOrdenadas = indices.map(function(i){ return q.opciones[i]; });
+
+  var ol = document.getElementById('q-opts');
+  ol.innerHTML = '';
+  ['A','B','C','D'].forEach(function(l,i){
+    var li = document.createElement('li');
+    li.className = 'q-opt';
+    li.innerHTML = '<span class="ql">'+l+'</span>'+opcionesOrdenadas[i];
+    li.onclick = function(){ answerQ(i, nuevaCorrecta); };
+    ol.appendChild(li);
+  });
+
+  q._intentos = 0;
+  q._acertado = false;
+  q._correctaIdx = nuevaCorrecta;
+
+  document.getElementById('q-fb').className = 'q-fb';
+  document.getElementById('q-fb').textContent = '';
+  document.getElementById('q-next').style.display = 'none';
+  document.getElementById('q-hint').textContent = 'Intento 1 de 2';
+}
+
+function answerQ(i, correctaIdx) {
+  var q = quizData[curQ];
+  if(q._acertado) return;
+  q._intentos = (q._intentos || 0) + 1;
+  var opts = document.querySelectorAll('.q-opt');
+  var fb = document.getElementById('q-fb');
+
+  if(i === correctaIdx) {
+    opts.forEach(function(o){ o.classList.add('locked'); o.onclick=null; });
+    opts[i].classList.add('correct');
+    q._acertado = true;
+    q._primera = (q._intentos === 1);
+    fb.textContent = '\u2705 ' + q.explicacion;
+    fb.className = 'q-fb show ok';
+    var badge = document.getElementById('q-attempt-badge');
+    if(q._primera) { badge.textContent = 'Correcto a la 1\u00aa'; badge.className = 'q-badge-status ok'; }
+    else { badge.textContent = 'Correcto al 2\u00ba intento'; badge.className = 'q-badge-status ko'; }
+    document.getElementById('q-next').style.display = 'inline-block';
+    document.getElementById('q-hint').textContent = '';
+    resultados[curQ] = { pregunta: q.pregunta, tema: q.tema, acertada: true, primera: q._primera };
+  } else {
+    opts[i].classList.add('wrong');
+    if(q._intentos >= 2) {
+      opts.forEach(function(o){ o.classList.add('locked'); o.onclick=null; });
+      opts[correctaIdx].classList.add('correct');
+      fb.textContent = '\u274C La respuesta correcta est\u00e1 marcada en verde. ' + q.explicacion;
+      fb.className = 'q-fb show ko';
+      var badge2 = document.getElementById('q-attempt-badge');
+      badge2.textContent = 'No acertada'; badge2.className = 'q-badge-status ko';
+      document.getElementById('q-next').style.display = 'inline-block';
+      document.getElementById('q-hint').textContent = '';
+      resultados[curQ] = { pregunta: q.pregunta, tema: q.tema, acertada: false, primera: false };
+    } else {
+      fb.textContent = '\u274C No es correcto. Te queda 1 intento m\u00e1s.';
+      fb.className = 'q-fb show ko';
+      document.getElementById('q-hint').textContent = 'Intento 2 de 2';
+      setTimeout(function(){
+        opts[i].classList.remove('wrong');
+        fb.className = 'q-fb';
+      }, 1400);
+    }
+  }
+}
+
+function nextQ() {
+  if(!resultados[curQ]) {
+    resultados[curQ] = { pregunta: quizData[curQ].pregunta, tema: quizData[curQ].tema, acertada: false, primera: false };
+  }
+  curQ++;
+  if(curQ >= quizData.length) { goTo('s5'); }
+  else { renderQ(); }
+}
+
+// ==========================================
+// CASO CLINICO - sorteo sin API
+// ==========================================
+function sortearCaso() {
+  var idx = Math.floor(Math.random() * CASOS.length);
+  casoActual = CASOS[idx];
+  document.getElementById('caso-text').innerHTML =
+    '<strong style="color:#f72585;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;">Situaci\u00f3n</strong>\n\n' +
+    casoActual.texto +
+    '\n\n<strong style="color:#00b4d8;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;">\ud83d\udca1 Pista educativa</strong>\n' +
+    casoActual.pista;
+  document.getElementById('r1').value = '';
+  document.getElementById('r2').value = '';
+  document.getElementById('r3').value = '';
+}
+
+function goToNombre() {
+  var r1 = document.getElementById('r1').value.trim();
+  var r2 = document.getElementById('r2').value.trim();
+  var r3 = document.getElementById('r3').value.trim();
+  if(!r1 || !r2 || !r3) {
+    alert('Por favor, responde las 3 preguntas del caso cl\u00ednico antes de continuar.');
+    return;
+  }
+  goTo('s6');
+}
+
+// ==========================================
+// INFORME FINAL
+// ==========================================
+function generarInforme() {
+  var nombre = document.getElementById('nombre-input').value.trim();
+  if(nombre.length < 4) {
+    document.getElementById('nombre-error').style.display = 'block';
+    return;
+  }
+  document.getElementById('nombre-error').style.display = 'none';
+
+  var total = quizData.length;
+  var aciertos1 = 0, aciertosTotal = 0;
+  resultados.forEach(function(r) {
+    if(r.acertada) aciertosTotal++;
+    if(r.primera) aciertos1++;
+  });
+
+  // Nota: acierto 1a vez = 1 pto, acierto 2o intento = 0.5 ptos
+  var notaRaw = (aciertos1 * 1.0 + (aciertosTotal - aciertos1) * 0.5) / total * 10;
+  var nota = Math.round(notaRaw * 10) / 10;
+  var color = nota >= 9 ? '#06d6a0' : nota >= 7 ? '#00b4d8' : nota >= 5 ? '#ffd166' : '#f72585';
+  var titulo = nota >= 9 ? 'Sobresaliente' : nota >= 7 ? 'Notable' : nota >= 5 ? 'Aprobado' : 'Insuficiente';
+
+  var ahora = new Date();
+  var dias = ['domingo','lunes','martes','mi\u00e9rcoles','jueves','viernes','s\u00e1bado'];
+  var meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var fecha = dias[ahora.getDay()] + ', ' + ahora.getDate() + ' de ' + meses[ahora.getMonth()] + ' de ' + ahora.getFullYear();
+  var hh = String(ahora.getHours()).padStart(2,'0');
+  var mm = String(ahora.getMinutes()).padStart(2,'0');
+  var ss = String(ahora.getSeconds()).padStart(2,'0');
+  var hora = hh + ':' + mm + ':' + ss;
+  var codigo = 'PA-' + ahora.getFullYear() + String(ahora.getMonth()+1).padStart(2,'0') + String(ahora.getDate()).padStart(2,'0') + '-' + hh + mm + ss + '-' + Math.floor(Math.random()*9000+1000);
+
+  document.getElementById('cert-nombre').textContent = nombre;
+  document.getElementById('cert-nota').textContent = nota.toFixed(1);
+  document.getElementById('cert-ring').style.borderColor = color;
+  document.getElementById('cert-score-title').textContent = titulo;
+  document.getElementById('cert-score-sub').textContent = aciertosTotal + '/' + total + ' correctas \u00b7 ' + aciertos1 + ' a la 1\u00aa \u00b7 ' + (aciertosTotal-aciertos1) + ' al 2\u00ba intento';
+  document.getElementById('cert-pct-bar').style.width = (nota/10*100) + '%';
+  document.getElementById('cert-pct-bar').style.background = color;
+  document.getElementById('cert-fecha').textContent = fecha;
+  document.getElementById('cert-hora').textContent = hora;
+  document.getElementById('cert-aciertos').textContent = aciertos1 + '/' + total + ' a la 1\u00aa';
+  document.getElementById('cert-codigo').textContent = codigo;
+  document.getElementById('cert-code-bottom').textContent = 'C\u00f3digo de verificaci\u00f3n: ' + codigo;
+
+  // Desglose
+  var desglose = document.getElementById('cert-q-desglose');
+  desglose.innerHTML = '';
+  resultados.forEach(function(r, i) {
+    var row = document.createElement('div');
+    row.className = 'q-row';
+    var estado = r.primera ? 'Correcto (1\u00aa)' : r.acertada ? 'Correcto (2\u00ba)' : 'Fallada';
+    var cls = r.acertada ? 'ac' : 'fa';
+    row.innerHTML = '<span class="q-row-num">'+(i+1)+'.</span><span class="q-row-text">['+r.tema+'] '+r.pregunta+'</span><span class="q-row-badge '+cls+'">'+estado+'</span>';
+    desglose.appendChild(row);
+  });
+
+  // Caso clinico
+  document.getElementById('cert-caso-enunciado').textContent = casoActual ? casoActual.texto : '';
+  document.getElementById('cert-r1').textContent = document.getElementById('r1').value.trim() || '(sin respuesta)';
+  document.getElementById('cert-r2').textContent = document.getElementById('r2').value.trim() || '(sin respuesta)';
+  document.getElementById('cert-r3').textContent = document.getElementById('r3').value.trim() || '(sin respuesta)';
+
+  goTo('s7');
+}
+
+updateNavSteps('s0');
+</script>
+</body>
+</html>
